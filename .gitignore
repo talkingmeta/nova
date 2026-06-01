@@ -1,0 +1,11 @@
+# Local tooling / scratch
+.gstack/
+
+# Raw client demo material — not part of the public website
+demo1/
+demo2/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.tmp

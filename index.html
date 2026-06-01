@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA · 你的一站式 AI 創意夥伴</title>
+<meta name="description" content="NOVA 是你的一站式 AI 創意夥伴：影像製作、社群經營、品牌設計、官網建置與行銷企劃，一個團隊把品牌的視覺世界一次建好。高端創作，親民價格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#0f0f0f;
+  --fg:#f6f6f6; --muted:#8c8c8c;
+  --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.24);
+  --maxw:1320px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);color:var(--fg);line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+section{padding:7rem 0}
+
+/* NAV */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 32px;background:rgba(10,10,10,.5);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-weight:900;font-size:1.35rem;letter-spacing:.22em}
+nav{display:flex;gap:30px}
+nav a{color:var(--muted);font-size:.92rem;letter-spacing:.06em;transition:color .25s}
+nav a:hover{color:#fff}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.15)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 38%,transparent 32%,rgba(10,10,10,.55) 78%,rgba(10,10,10,.95) 100%)}
+.hero-inner{position:relative;z-index:2;padding:0 24px}
+.hero h1{font-size:clamp(4.2rem,18vw,12rem);font-weight:900;letter-spacing:-.04em;line-height:.86;text-shadow:0 6px 60px rgba(0,0,0,.5)}
+.hero .bar{width:min(86vw,520px);height:5px;background:#fff;margin:26px auto;opacity:.9}
+.hero .slogan{font-size:clamp(1.15rem,4vw,2rem);font-weight:700;letter-spacing:.18em}
+.hero .sub{margin-top:14px;color:#d2d2d2;font-size:clamp(.85rem,2.4vw,1.05rem);letter-spacing:.22em}
+.cta{display:inline-block;margin-top:36px;padding:14px 40px;border:1px solid #fff;border-radius:999px;font-weight:700;letter-spacing:.14em;transition:.25s}
+.cta:hover{background:#fff;color:#000}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:.72rem;letter-spacing:.34em;animation:bob 2.2s infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);opacity:.55}50%{transform:translateX(-50%) translateY(8px);opacity:1}}
+
+/* SECTION HEADS */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:3rem;border-bottom:1px solid var(--line);padding-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.01em}
+.sec-head .en{color:var(--muted);font-size:.78rem;letter-spacing:.36em;text-transform:uppercase}
+
+/* VIDEO GRID */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;grid-auto-flow:dense}
+.vcard{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:16/10;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.vcard.wide{grid-column:span 2;aspect-ratio:16/9}
+.vcard:hover{transform:translateY(-6px);border-color:var(--line-strong)}
+.vcard video,.vcard img.ph{width:100%;height:100%;object-fit:cover}
+.vcard .scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(transparent 52%,rgba(0,0,0,.82))}
+.vcard .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:60px;height:60px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.32);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;transition:opacity .3s,transform .3s}
+.vcard:hover .play{opacity:0;transform:translate(-50%,-50%) scale(1.25)}
+.vcard .play::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vcard .meta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:1.3rem 1.4rem}
+.vcard .meta .t{font-size:1.1rem;font-weight:700;letter-spacing:.02em}
+.vcard .meta .s{font-size:.8rem;color:#bdbdbd;letter-spacing:.05em;margin-top:.1rem}
+.vcard .badge{position:absolute;top:.9rem;left:.9rem;z-index:3;font-size:.66rem;letter-spacing:.16em;padding:.32rem .6rem;border:1px solid var(--line-strong);border-radius:999px;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+
+/* GALLERY — JUSTIFIED (magazine rows: uniform height, full-bleed, gap-free) */
+.lay-justified{display:flex;flex-wrap:wrap;gap:8px}
+.lay-justified figure{position:relative;flex:0 0 auto;height:300px;margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:zoom-in;animation:fadeUp .4s ease both;transition:border-color .35s}
+.lay-justified figure:hover{border-color:var(--line-strong);z-index:2}
+.lay-justified figure img{height:100%;width:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s}
+.lay-justified figure:hover img{transform:scale(1.04);filter:saturate(1.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* GALLERY THEME TABS */
+.gtabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.9rem}
+.gtab{padding:.6rem 1.35rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.86rem;letter-spacing:.08em;cursor:pointer;background:none;font-family:inherit;transition:color .25s,background .25s,border-color .25s}
+.gtab:hover{color:#fff;border-color:var(--line-strong)}
+.gtab.active{background:#fff;color:#000;border-color:#fff}
+
+/* SERVICES */
+.grid7{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cell{background:var(--bg);padding:40px 34px;min-height:232px;display:flex;flex-direction:column;transition:background .25s}
+.cell:hover{background:#161616}
+.cell .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.cell .ic{width:34px;height:34px;color:#fff;flex:none;opacity:.95;transition:transform .3s}
+.cell:hover .ic{transform:translateY(-2px) scale(1.06)}
+.cell .ic svg{width:100%;height:100%;display:block}
+.cell .no{color:var(--muted);font-size:.78rem;letter-spacing:.2em}
+.cell h3{font-size:1.3rem;font-weight:700}
+.cell p{margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.6}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-grid h2{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.about-grid .lead{color:#cfcfcf;font-size:clamp(1rem,2vw,1.2rem);font-weight:300}
+.values{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:2.2rem}
+.value .big{font-size:1.5rem;font-weight:900;letter-spacing:.02em}
+.value .lab{color:var(--muted);font-size:.8rem;letter-spacing:.12em;margin-top:.3rem}
+
+/* BAND / CONTACT */
+.band{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7rem 24px;background:var(--bg2)}
+.band h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.band p{color:var(--muted);margin:16px 0 30px;letter-spacing:.08em}
+.band .email{font-size:clamp(1.2rem,3.5vw,2rem);font-weight:700;border-bottom:2px solid var(--line);transition:border-color .3s}
+.band .email:hover{border-color:#fff}
+
+footer{padding:3.4rem 24px;text-align:center;color:var(--muted);font-size:.9rem;letter-spacing:.05em}
+footer .brand{font-size:1.1rem;color:#fff;margin-bottom:8px;letter-spacing:.2em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,5,5,.95);padding:4vh 4vw;backdrop-filter:blur(4px)}
+.lb.open{display:flex}
+.lb .box{position:relative;max-width:1100px;width:100%;max-height:90vh;display:flex;align-items:center;justify-content:center}
+.lb img,.lb video{max-width:100%;max-height:90vh;border-radius:8px}
+.lb .x{position:fixed;top:1.2rem;right:1.8rem;font-size:2.4rem;line-height:1;color:#fff;cursor:pointer;background:none;border:0;opacity:.85}
+.lb .x:hover{opacity:1}
+.lb .nav{position:fixed;top:50%;transform:translateY(-50%);font-size:2.8rem;color:#fff;cursor:pointer;background:none;border:0;padding:10px 18px;opacity:.6;user-select:none}
+.lb .nav:hover{opacity:1}
+.lb .prev{left:1.5vw}.lb .next{right:1.5vw}
+
+@media(max-width:1080px){
+  .lay-justified figure{height:240px}
+}
+/* Bento: at 3-col desktop, hero spans 2 rows so two small cards stack beside it (no gaps) */
+@media(min-width:1100px){
+  .vgrid{grid-template-columns:repeat(3,1fr)}
+  .vcard.wide{grid-row:span 2;aspect-ratio:auto}
+}
+@media(max-width:980px){
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .grid7{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  header{padding:13px 18px}
+  nav{gap:16px}
+  nav a{font-size:.82rem}
+  section{padding:4.5rem 0}
+  .vcard.wide{grid-column:span 1;aspect-ratio:16/10}
+}
+@media(max-width:620px){
+  .grid7{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .lay-justified figure{height:180px;border-radius:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">NOVA</div>
+  <nav>
+    <a href="#about">關於</a>
+    <a href="#services">服務</a>
+    <a href="#work">作品</a>
+    <a href="#gallery">影像</a>
+    <a href="#contact">聯絡</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/poster/watermelon.jpg">
+    <source src="assets/video/watermelon.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <h1>NOVA</h1>
+    <div class="bar"></div>
+    <div class="slogan">高端創作・親民價格</div>
+    <div class="sub">影像 · 社群 · 設計 · 官網　一站式 AI 創意夥伴</div>
+    <a class="cta" href="#services">了解服務</a>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="sec-head" style="border:0;margin-bottom:1.5rem;padding:0">
+    <div class="en reveal">About</div>
+  </div>
+  <div class="about-grid">
+    <h2 class="reveal">你的品牌，<br>一站到位。</h2>
+    <div>
+      <p class="lead reveal">NOVA 是你的一站式 AI 創意夥伴。從品牌的第一支影片，到社群、官網與每日內容，我們用生成式 AI 的速度與廣告團隊的美感，幫你把整個品牌的視覺世界一次建好。不只是接案——我們是長期陪你成長的創意團隊。</p>
+      <div class="values">
+        <div class="value reveal"><div class="big">AI 驅動</div><div class="lab">最新生成式技術</div></div>
+        <div class="value reveal"><div class="big">全方位</div><div class="lab">影像・社群・設計・官網</div></div>
+        <div class="value reveal"><div class="big">高端品質</div><div class="lab">廣告級成品</div></div>
+        <div class="value reveal"><div class="big">親民價格</div><div class="lab">人人負擔得起</div></div>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="reveal">服務項目</h2>
+    <div class="en reveal">What We Do</div>
+  </div>
+  <div class="grid7">
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg>
+        <span class="no">01</span>
+      </div>
+      <h3>影像製作</h3>
+      <p>廣告級 AI 影片：美食、飲品、產品、虛擬人物與場景，讓畫面替品牌說話。</p>
+    </div>
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg>
+        <span class="no">02</span>
+      </div>
+      <h3>社群經營</h3>
+      <p>短影音、貼文、內容月曆，從規劃到發佈，讓品牌每天都有聲量。</p>
+    </div>
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>
+        <span class="no">03</span>
+      </div>
+      <h3>品牌設計</h3>
+      <p>Logo、視覺識別、包裝與主視覺，打造一致而有記憶點的品牌形象。</p>
+    </div>
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="6.2" cy="6.5" r=".4" fill="currentColor"/><circle cx="8.4" cy="6.5" r=".4" fill="currentColor"/></svg>
+        <span class="no">04</span>
+      </div>
+      <h3>官網建置</h3>
+      <p>形象網站與登陸頁，從設計到上線一手包辦，行動裝置完美呈現。</p>
+    </div>
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+        <span class="no">05</span>
+      </div>
+      <h3>行銷企劃</h3>
+      <p>從品牌定位到內容投放，協助你找到對的客群、說對的故事。</p>
+    </div>
+    <div class="cell reveal">
+      <div class="chead">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1.5" y1="14" x2="6.5" y2="14"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="17.5" y1="16" x2="22.5" y2="16"/></svg>
+        <span class="no">06</span>
+      </div>
+      <h3>後期製作</h3>
+      <p>電影級調色、合成與音效，細節決定質感，讓成品更上一層。</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- WORK / SHOWREEL -->
+<section id="work" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="reveal">精選作品</h2>
+    <div class="en reveal">Showreel</div>
+  </div>
+  <div class="vgrid">
+
+    <div class="vcard wide reveal" data-video="assets/video/watermelon.mp4">
+      <video muted loop playsinline preload="none" poster="assets/poster/watermelon.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">飲品</span>
+      <div class="meta"><div class="t">西瓜汁</div><div class="s">Watermelon Juice · 液體模擬</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/soda.mp4">
+      <video muted loop playsinline preload="none" poster="assets/poster/soda.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">飲品</span>
+      <div class="meta"><div class="t">汽水</div><div class="s">Soft Drink · 氣泡特寫</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/mango.mp4">
+      <video muted loop playsinline preload="none" poster="assets/photo/mango-1.png"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">飲品</span>
+      <div class="meta"><div class="t">芒果沙冰</div><div class="s">Mango Smoothie · 質感呈現</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/burger.mp4">
+      <video muted loop playsinline preload="none" poster="assets/photo/burger-1.png"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">美食</span>
+      <div class="meta"><div class="t">漢堡包</div><div class="s">Gourmet Burger · 主視覺</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/beef-noodles.mp4">
+      <video muted loop playsinline preload="none" poster="assets/poster/beef-noodles.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">美食</span>
+      <div class="meta"><div class="t">牛肉麵</div><div class="s">Beef Noodles · 蒸氣與湯頭</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/popcorn-chicken.mp4">
+      <video muted loop playsinline preload="none" poster="assets/poster/popcorn-chicken.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">美食</span>
+      <div class="meta"><div class="t">鹽酥雞</div><div class="s">Salt &amp; Pepper Chicken · 酥脆特寫</div></div>
+    </div>
+
+    <div class="vcard wide reveal" data-video="assets/video/ai-model.mp4">
+      <video muted loop playsinline preload="none" poster="assets/photo/ai-model.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">AI 人像</span>
+      <div class="meta"><div class="t">AI 場景人物</div><div class="s">AI Model · 虛擬模特</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/ai-portrait.mp4">
+      <video muted loop playsinline preload="none" poster="assets/photo/ai-1.png"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">AI 人像</span>
+      <div class="meta"><div class="t">AI 人物</div><div class="s">AI Portrait · 角色創作</div></div>
+    </div>
+
+    <div class="vcard reveal" data-video="assets/video/skiing.mp4">
+      <video muted loop playsinline preload="none" poster="assets/poster/skiing.jpg"></video>
+      <div class="play"></div><div class="scrim"></div>
+      <span class="badge">場景</span>
+      <div class="meta"><div class="t">滑雪場景</div><div class="s">Alpine Skiing · 動態環境</div></div>
+    </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="reveal">影像作品</h2>
+    <div class="en reveal">Gallery</div>
+  </div>
+  <div class="gtabs reveal" id="gtabs"></div>
+  <div id="gstage"></div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="band">
+  <h2 class="reveal">讓我們<br>開始合作。</h2>
+  <p class="reveal">歡迎來信洽詢報價與合作，全球接案。</p>
+  <a class="email reveal" href="mailto:novacreative@gmail.com">novacreative@gmail.com</a>
+</section>
+
+<footer>
+  <div class="brand">NOVA</div>
+  <div>高端創作・親民價格</div>
+  <div style="margin-top:8px">© 2026 NOVA Creative AI Studio. 版權所有。</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="關閉">&times;</button>
+  <button class="nav prev" id="lbprev" aria-label="上一張">&#8249;</button>
+  <div class="box" id="lbbox"></div>
+  <button class="nav next" id="lbnext" aria-label="下一張">&#8250;</button>
+</div>
+
+<script>
+/* ---- Gallery data (by theme) ---- */
+const GALLERY = [
+  {label:"美食 / 飲品", en:"Food & Beverage", rowH:210, photos:[
+    "assets/photo/rice-noodles-1.png","assets/photo/burger-1.png","assets/photo/rice-noodles-2.png",
+    "assets/photo/mango-1.png","assets/photo/rice-noodles-3.png","assets/photo/burger-2.png",
+    "assets/photo/mango-2.png","assets/photo/rice-noodles-4.png","assets/photo/burger-3.png",
+    "assets/photo/rice-noodles-5.png","assets/photo/mango-3.png","assets/photo/rice-noodles-6.png"
+  ]},
+  {label:"產品", en:"Product", rowH:210, photos:[
+    "assets/photo/nail-1.png","assets/photo/nail-2.png","assets/photo/nail-3.png","assets/photo/nail-4.png"
+  ]},
+  {label:"AI 人像", en:"AI Portrait", photos:[
+    "assets/photo/ai-1.png","assets/photo/ai-2.png","assets/photo/ai-3.png","assets/photo/ai-4.png",
+    "assets/photo/ai-5.png","assets/photo/ai-6.png","assets/photo/ai-7.png","assets/photo/ai-8.png",
+    "assets/photo/ai-9.png"
+  ]}
+];
+
+/* ---- Build theme tabs + filmstrip gallery ---- */
+const stage=document.getElementById('gstage');
+const gtabs=document.getElementById('gtabs');
+let current=[];   /* photos in the active theme — used by the lightbox */
+let curTheme=0;
+const AR={};      /* src -> aspect ratio (w/h), filled once on load */
+
+/* preload natural aspect ratios so each card sizes to its real shape */
+function preloadAR(){
+  const all=[...new Set(GALLERY.flatMap(t=>t.photos))];
+  return Promise.all(all.map(src=>new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>{AR[src]=im.naturalWidth/im.naturalHeight||1.4;res();};
+    im.onerror=()=>{AR[src]=1.4;res();};
+    im.src=src;
+  })));
+}
+
+function renderGallery(themeIdx){
+  curTheme=themeIdx;
+  const theme=GALLERY[themeIdx];
+  current=theme.photos;
+  stage.innerHTML='';
+  const grid=document.createElement('div');grid.className='lay-justified';
+  const target=theme.rowH||300;
+  theme.photos.forEach((src,i)=>{
+    const f=document.createElement('figure');
+    const ar=AR[src]||1.4;
+    f.style.width=(target*ar)+'px';        /* base; refined per row by layoutJustified() */
+    f.style.flexGrow=ar;
+    f.dataset.ar=ar;
+    f.style.animationDelay=(i*0.04)+'s';
+    f.innerHTML='<img src="'+src+'" loading="lazy" alt="'+theme.label+'">';
+    f.addEventListener('click',()=>openPhoto(i));
+    grid.appendChild(f);
+  });
+  stage.appendChild(grid);
+  requestAnimationFrame(layoutJustified);
+  [...gtabs.children].forEach((b,i)=>b.classList.toggle('active',i===themeIdx));
+}
+
+/* pack each row to a uniform height that fills the full width — including the
+   last row, so there is never a trailing gap on the right */
+function layoutJustified(){
+  const grid=stage.querySelector('.lay-justified');
+  if(!grid) return;
+  const gap=8, target=GALLERY[curTheme].rowH||300, W=grid.clientWidth;
+  let row=[],sum=0;
+  const flush=(last)=>{
+    if(!row.length) return;
+    const gaps=gap*(row.length-1);
+    let h=(W-gaps)/sum;
+    if(last){
+      const hc=Math.min(Math.max(h,target*0.8),target*1.35);
+      row.forEach(it=>{const ar=+it.dataset.ar;it.style.height=hc+'px';it.style.flexBasis=(ar*hc)+'px';it.style.width='auto';it.style.flexGrow=ar;it.style.flexShrink='1';});
+    }else{
+      row.forEach(it=>{const ar=+it.dataset.ar;it.style.height=h+'px';it.style.width=(ar*h)+'px';it.style.flexBasis='auto';it.style.flexGrow='0';});
+    }
+    row=[];sum=0;
+  };
+  [...grid.children].forEach(it=>{
+    const ar=+it.dataset.ar; row.push(it); sum+=ar;
+    if(sum*target+gap*(row.length-1)>=W) flush(false);
+  });
+  flush(true);
+}
+
+GALLERY.forEach((theme,idx)=>{
+  const b=document.createElement('button');
+  b.className='gtab';
+  b.textContent=theme.label;                 /* label only — no count number */
+  b.addEventListener('click',()=>renderGallery(idx));
+  gtabs.appendChild(b);
+});
+renderGallery(0);                            /* paint now with fallback ratios */
+preloadAR().then(()=>renderGallery(curTheme)); /* repaint with true ratios */
+window.addEventListener('resize',layoutJustified);
+
+/* ---- Reveal on scroll ---- */
+const revObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ---- Lazy-mount + play work videos when in view ---- */
+const playObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    const vid=e.target.querySelector('video'); if(!vid)return;
+    if(e.isIntersecting){
+      if(!vid.dataset.loaded){
+        const s=document.createElement('source');
+        s.src=e.target.dataset.video; s.type='video/mp4';
+        vid.appendChild(s); vid.load(); vid.dataset.loaded='1';
+      }
+      vid.play().catch(()=>{});
+    }else{vid.pause();}
+  });
+},{threshold:.35});
+document.querySelectorAll('.vcard[data-video]').forEach(c=>playObs.observe(c));
+
+/* ---- Click work card → full video in lightbox ---- */
+document.querySelectorAll('.vcard[data-video]').forEach(c=>{
+  c.addEventListener('click',()=>openVideo(c.dataset.video));
+});
+
+/* ---- Lightbox ---- */
+const lb=document.getElementById('lb'),lbbox=document.getElementById('lbbox');
+const lbprev=document.getElementById('lbprev'),lbnext=document.getElementById('lbnext');
+let mode='img',idx=0;
+function renderPhoto(){lbbox.innerHTML='<img src="'+current[idx]+'" alt="">';lbprev.style.display='';lbnext.style.display='';}
+function openPhoto(i){mode='img';idx=i;lb.classList.add('open');document.body.style.overflow='hidden';renderPhoto();}
+function openVideo(src){mode='vid';lb.classList.add('open');document.body.style.overflow='hidden';lbprev.style.display='none';lbnext.style.display='none';lbbox.innerHTML='<video src="'+src+'" controls autoplay playsinline loop></video>';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbbox.innerHTML='';}
+lbprev.addEventListener('click',e=>{e.stopPropagation();idx=(idx-1+current.length)%current.length;renderPhoto();});
+lbnext.addEventListener('click',e=>{e.stopPropagation();idx=(idx+1)%current.length;renderPhoto();});
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(mode==='img'&&e.key==='ArrowLeft')lbprev.click();
+  if(mode==='img'&&e.key==='ArrowRight')lbnext.click();
+});
+</script>
+</body>
+</html>
